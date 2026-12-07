@@ -94,6 +94,11 @@ spec:
           - name: dockerconfig
             workspace: dockerconfig-ws
         params:
+          # CSPROD-358: pin the builder by digest. The catalog default,
+          # quay.io/buildah/stable:v1, is rebuilt daily and the 2026-12-07
+          # rebuild fails every build with an overlay mount error. v1.45.1.
+          - name: BUILDER_IMAGE
+            value: quay.io/buildah/stable@sha256:3f9e38e2a93798d224b3dbed9470cf4447c8c75f1ede943d96b4c367a5227631
           - name: IMAGE
             value: $(params.image)
           - name: DOCKERFILE
