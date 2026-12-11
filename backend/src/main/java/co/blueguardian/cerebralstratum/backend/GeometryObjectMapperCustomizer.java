@@ -1,15 +1,15 @@
 package co.blueguardian.cerebralstratum.backend;
 
 import co.blueguardian.cerebralstratum.utils.model.GeometryJacksonModule;
-import com.fasterxml.jackson.databind.ObjectMapper;
-import io.quarkus.jackson.ObjectMapperCustomizer;
+import io.quarkus.jackson.JsonMapperBuilderCustomizer;
+import tools.jackson.databind.json.JsonMapper;
 import jakarta.inject.Singleton;
 
 @Singleton
-public class GeometryObjectMapperCustomizer implements ObjectMapperCustomizer {
+public class GeometryObjectMapperCustomizer implements JsonMapperBuilderCustomizer {
 
     @Override
-    public void customize(ObjectMapper objectMapper) {
-        objectMapper.registerModule(new GeometryJacksonModule());
+    public void customize(JsonMapper.Builder builder) {
+        builder.addModule(new GeometryJacksonModule());
     }
 }

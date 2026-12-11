@@ -10,7 +10,7 @@ import co.blueguardian.cerebralstratum.utils.messaging.LocationMessage;
 import co.blueguardian.cerebralstratum.utils.messaging.StatusMessage;
 import co.blueguardian.cerebralstratum.utils.messaging.TelemetryContentType;
 import co.blueguardian.cerebralstratum.utils.model.Status;
-import com.fasterxml.jackson.databind.ObjectMapper;
+import tools.jackson.databind.ObjectMapper;
 import io.smallrye.reactive.messaging.kafka.api.OutgoingKafkaRecordMetadata;
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.inject.Inject;
