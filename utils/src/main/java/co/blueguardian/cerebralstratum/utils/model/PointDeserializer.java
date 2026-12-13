@@ -1,21 +1,19 @@
 package co.blueguardian.cerebralstratum.utils.model;
 
-import com.fasterxml.jackson.core.JsonParser;
-import com.fasterxml.jackson.databind.DeserializationContext;
-import com.fasterxml.jackson.databind.JsonDeserializer;
-import com.fasterxml.jackson.databind.JsonNode;
-
-import java.io.IOException;
+import tools.jackson.core.JsonParser;
+import tools.jackson.databind.DeserializationContext;
+import tools.jackson.databind.JsonNode;
+import tools.jackson.databind.ValueDeserializer;
 
 import org.locationtech.jts.geom.Coordinate;
 import org.locationtech.jts.geom.GeometryFactory;
 import org.locationtech.jts.geom.Point;
 
-public class PointDeserializer extends JsonDeserializer<Point> {
+public class PointDeserializer extends ValueDeserializer<Point> {
 
     @Override
-    public Point deserialize(JsonParser jsonParser, DeserializationContext deserializationContext) throws IOException {
-        JsonNode node = jsonParser.getCodec().readTree(jsonParser);
+    public Point deserialize(JsonParser jsonParser, DeserializationContext deserializationContext) {
+        JsonNode node = deserializationContext.readTree(jsonParser);
 
         double latitude = node.get(0).asDouble();
         double longitude = node.get(1).asDouble();

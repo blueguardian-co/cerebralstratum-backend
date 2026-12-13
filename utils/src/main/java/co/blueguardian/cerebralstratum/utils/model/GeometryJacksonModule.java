@@ -1,6 +1,6 @@
 package co.blueguardian.cerebralstratum.utils.model;
 
-import com.fasterxml.jackson.databind.module.SimpleModule;
+import tools.jackson.databind.module.SimpleModule;
 
 import org.locationtech.jts.geom.Point;
 

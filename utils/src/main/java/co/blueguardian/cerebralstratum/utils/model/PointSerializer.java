@@ -1,17 +1,15 @@
 package co.blueguardian.cerebralstratum.utils.model;
 
-import com.fasterxml.jackson.core.JsonGenerator;
-import com.fasterxml.jackson.databind.JsonSerializer;
-import com.fasterxml.jackson.databind.SerializerProvider;
-
-import java.io.IOException;
+import tools.jackson.core.JsonGenerator;
+import tools.jackson.databind.SerializationContext;
+import tools.jackson.databind.ValueSerializer;
 
 import org.locationtech.jts.geom.Point;
 
-public class PointSerializer extends JsonSerializer<Point> {
+public class PointSerializer extends ValueSerializer<Point> {
 
     @Override
-    public void serialize(Point point, JsonGenerator jsonGenerator, SerializerProvider serializerProvider) throws IOException {
+    public void serialize(Point point, JsonGenerator jsonGenerator, SerializationContext serializationContext) {
         double altitude = point.getCoordinate().getZ();
 
         jsonGenerator.writeStartArray();

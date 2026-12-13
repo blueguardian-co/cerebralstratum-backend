@@ -7,8 +7,8 @@ import java.util.concurrent.ThreadLocalRandom;
 import co.blueguardian.cerebralstratum.utils.messaging.CANBusMessage;
 import co.blueguardian.cerebralstratum.utils.messaging.LocationMessage;
 import co.blueguardian.cerebralstratum.utils.messaging.StatusMessage;
-import com.fasterxml.jackson.core.JsonProcessingException;
-import com.fasterxml.jackson.databind.ObjectMapper;
+import tools.jackson.core.JacksonException;
+import tools.jackson.databind.ObjectMapper;
 import io.quarkus.scheduler.Scheduled;
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.inject.Inject;
@@ -90,7 +90,7 @@ class DeviceTelemetryPublisher {
     private void publish(Emitter<String> emitter, Object message, String channel) {
         try {
             emitter.send(objectMapper.writeValueAsString(message));
-        } catch (JsonProcessingException e) {
+        } catch (JacksonException e) {
             LOG.errorf(e, "Failed to serialize %s message", channel);
         }
     }
