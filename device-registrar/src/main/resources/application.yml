@@ -85,5 +85,14 @@ mp:
         enabled: true
       logs:
         enabled: true
+      # Required in %prod (CSPROD-362). No default on purpose: a pod started
+      # without QUARKUS_OTEL_EXPORTER_OTLP_ENDPOINT fails at startup, instead of
+      # exporting to localhost:4318 and logging a "Failed to export" warning a
+      # minute. Point it at the namespace's Grafana Alloy (gitops rollouts.yaml).
+      # The protocol is stated because the collector port depends on it.
+      exporter:
+        otlp:
+          endpoint: ${QUARKUS_OTEL_EXPORTER_OTLP_ENDPOINT}
+          protocol: http/protobuf
     http:
       host: 0.0.0.0
