@@ -227,6 +227,6 @@ implementation progress against the ADR, not just intent.
 ## Configuration Notes
 
 - `QUARKUS_OTEL_EXPORTER_OTLP_HEADERS` — injected by `hack_modules.sh` from 1Password; needed to ship telemetry to Grafana Cloud in `%dev`.
-- Prod env vars: `JDBC_URL`, `JDBC_USERNAME`, `JDBC_PASSWORD`, `OIDC_AUTH_SERVER_URL`, `OIDC_SECRET`, `keycloak.username`, `keycloak.password`, `keycloak.realm`.
+- Prod env vars: `QUARKUS_OTEL_EXPORTER_OTLP_ENDPOINT` (required since CSPROD-362; startup fails without it), `JDBC_URL`, `JDBC_USERNAME`, `JDBC_PASSWORD`, `OIDC_AUTH_SERVER_URL`, `OIDC_SECRET`, `keycloak.username`, `keycloak.password`, `keycloak.realm`.
 - `quarkus.keycloak.devservices.enabled: true` by default — set to `false` if you want to supply your own Keycloak at `:8000`.
 - Fixed Dev Service ports (5432, 9092) conflict with local services; free them or override in `application.yml`.
